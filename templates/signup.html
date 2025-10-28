@@ -1,11 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hospital Management</title>
-</head>
-<body>
-    <h1>Sign Up</h1>
-</body>
-</html>
+{% extends 'layout.html' %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/login.css')}}">
+    
+{% endblock %}
+
+{% block content %}
+    
+<div id="app">
+
+    <div class="card">
+
+        <div class="card-header">
+            
+            <h2 class="text-center">Sign Up</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <form class="" method="POST" action="{{ url_for('signup') }}">
+
+                <div class="input-section m-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="conf_password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="conf_password" name="conf_password" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email">
+                </div>
+                
+                <div class="input-section m-3">
+                    <label for="phn_no" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phn_no" name="phn_no">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">SignUp</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

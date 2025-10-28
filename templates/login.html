@@ -2,7 +2,7 @@
 
 {% block css %}
 
-<link rel="stylesheet" href="{{ url_for('static', filename='CSV/login.css')}}">
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/login.css')}}">
     
 {% endblock %}
 
@@ -11,37 +11,39 @@
 <div id="app">
 
     <div class="card">
-        
-        <div class="login-form roles">
+
+        <div class="card-header">
             
-            <h1 class="heading">Roles</h1>
-
-            <div class="content">
-
-
-
-            </div>
+            <h2 class="text-center">Login</h2>
 
         </div>
 
-        <div class="divider"></div>
+        <div class="card-body">
 
-        <div class="login-form input">
+            <form class="" method="POST" action="{{ url_for('login') }}">
 
-            <h1 class="heading">Login</h1>
+                <div class="input-section m-3">
+                    <label for="role" class="form-label">Role</label>
+                    <select class="form-select" name="role" id="role" required>
+                        <option value="admin">Admin</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="patient">Patient</option>
+                    </select>
+                </div>
 
-            <div class="content">
-                <label for="username">
-                    Username: <input type="text" id="username" name="username">
-                </label>
-                
+                <div class="input-section m-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
 
-                <label for="password">
-                    Password: <input type="password" id="password" name="password">
-                </label>
+                <div class="input-section m-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
 
-                <button type="submit">Login</button>
-            </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+
+            </form>
 
         </div>
 

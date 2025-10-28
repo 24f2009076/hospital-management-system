@@ -1,0 +1,32 @@
+:root {
+    --bg-dark: hsl(215 88% 91%);
+    --bg: hsl(215 100% 97%);
+    --bg-light: hsl(215 100% 100%);
+    --text: hsl(224 100% 7%);
+    --text-muted: hsl(214 41% 30%);
+    --highlight: hsl(214 100% 100%);
+    --border: hsl(214 29% 53%);
+    --border-muted: hsl(214 40% 65%);
+    --primary: hsl(214 60% 30%);
+    --secondary: hsl(41 100% 16%);
+    --danger: hsl(9 28% 41%);
+    --warning: hsl(51 36% 31%);
+    --success: hsl(149 30% 34%);
+    --info: hsl(217 30% 42%);
+}
+.root{
+    --bg-dark: hsl(227 100% 3%);
+    --bg: hsl(218 80% 6%);
+    --bg-light: hsl(214 55% 10%);
+    --text: hsl(214 100% 98%);
+    --text-muted: hsl(214 52% 73%);
+    --highlight: hsl(214 32% 41%);
+    --border: hsl(214 41% 30%);
+    --border-muted: hsl(214 60% 20%);
+    --primary: hsl(214 78% 73%);
+    --secondary: hsl(36 58% 62%);
+    --danger: hsl(9 37% 65%);
+    --warning: hsl(52 26% 54%);
+    --success: hsl(147 24% 57%);
+    --info: hsl(217 40% 66%);
+}
