@@ -1,0 +1,37 @@
+{% extends '/dashboard/dash_layout.html' %}
+
+
+{% block dashboard_content %}
+    <h1 class="text-center">Departments</h1>
+
+    <form class="input-group">
+        <input type="search" class="form-control" placeholder="Search"/>
+        <button type="button" class="btn btn-outline-primary">Search</button>
+        <button type="button" class="btn btn-outline-danger">Clear</button>
+    </form>
+
+    <div class="doc-add mt-3">
+        <a class="btn btn-success" href="{{ url_for('add_department') }}">Add Departments</a>
+    </div>
+
+    <div class="content">
+        <h2>Departments</h2>
+        <div class="list-group">
+            
+            {% for dept in depts %}
+            <div href="#" class="list-group-item list-group-item-action\">
+                <div class="list-item-content">
+                    <h5 class="mb-1">{{ dept.name }}</h5>
+                    <p class="mb-1">{{ dept.description }}</p>
+                </div>
+                <div class="list-group-actions">
+                    <a href="{{ url_for('show_department', dept_id=dept.id) }}" class="btn btn-primary">Show</a>
+                    <a href="" class="btn btn-success">Edit</a>
+                    <a href="" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+{% endblock %}

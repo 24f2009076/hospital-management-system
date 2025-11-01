@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block title %} Error {% endblock %}
+
+{% block content %}
+
+    <h2 class="mt-4"> An Error Occurred </h2>
+    <p class="lead"> {{ error_message }} </p>
+
+    <a class="btn btn-primary" href="{{ prev_page }}">Go Back</a>
+
+{% endblock %}

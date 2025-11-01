@@ -1,0 +1,20 @@
+{% extends 'dashboard/dash_layout.html' %}
+
+{% block dashboard_content %}
+    <h1 class="text-center">Add Department</h1>
+
+    <div class="content">
+        <form method="POST" action="{{ url_for('add_department') }}" class="form">
+            <div class="mb-3">
+                <label for="deptName" class="form-label">Department Name</label>
+                <input type="text" class="form-control" id="deptName" name="dept_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="deptDesc" class="form-label">Description</label>
+                <textarea class="form-control" id="deptDesc" name="dept_description" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Department</button>
+        </form>
+    </div>
+
+{% endblock %}

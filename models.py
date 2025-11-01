@@ -7,9 +7,9 @@ db = SQLAlchemy(app)
 
 class User(db.Model):
     __tablename__ = 'users'
-    user_id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(150), unique=True, nullable=False)
-    passhash = db.Column(db.String(256), nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
     name = db.Column(db.String(150), nullable=False)
     email = db.Column(db.String(150), unique=True, nullable=True)
     phone_no = db.Column(db.String(15), unique=True, nullable=True)
@@ -17,52 +17,52 @@ class User(db.Model):
 
 
 class Department(db.Model):
-    __tablename__ = 'department'
-    dept_id = db.Column(db.Integer, primary_key=True)
-    dept_name = db.Column(db.String(150), unique=True, nullable=False)
-    dept_description = db.Column(db.Text, nullable=True)
+    __tablename__ = 'departments'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150), unique=True, nullable=False)
+    description = db.Column(db.Text, nullable=True)
 
 
 class Doctor(db.Model):
-    __tablename__ = 'doctor'
-    doctor_id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('users.user_id'), nullable=False)
-    dept_id = db.Column(db.Integer, db.ForeignKey('department.dept_id'), nullable=False)
+    __tablename__ = 'doctors'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete="CASCADE"), nullable=False)
+    dept_id = db.Column(db.Integer, db.ForeignKey('departments.id', ondelete="CASCADE"), nullable=False)
     bio = db.Column(db.Text, nullable=True)
 
-    user = db.relationship('User', backref=db.backref('doctor_profile', uselist=False))
-    department = db.relationship('Department', backref='doctors')
+    user = db.relationship('User', backref=db.backref('doctor_profile', uselist=False, cascade="all, delete-orphan", passive_deletes=True))
+    department = db.relationship('Department', backref=db.backref('doctors', cascade="all, delete-orphan", passive_deletes=True))
 
 
 class Patient(db.Model):
-    __tablename__ = 'patient'
-    patient_id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('users.user_id'), nullable=False)
+    __tablename__ = 'patients'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete="CASCADE"), nullable=False)
     gender = db.Column(db.String(10), nullable=True)
 
-    user = db.relationship('User', backref=db.backref('patient_profile', uselist=False))
+    user = db.relationship('User', backref=db.backref('patient_profile', uselist=False, cascade="all, delete-orphan", passive_deletes=True))
 
 
 class DoctorAvailability(db.Model):
-    __tablename__ = 'doctor_availability'
-    availability_id = db.Column(db.Integer, primary_key=True)
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctor.doctor_id'), nullable=False)
+    __tablename__ = 'doctor_availabilities'
+    id = db.Column(db.Integer, primary_key=True)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors.id', ondelete="CASCADE"), nullable=False)
     available_date = db.Column(db.Date, nullable=False)
     start_time = db.Column(db.Time, nullable=False)
     end_time = db.Column(db.Time, nullable=False)
 
-    doctor = db.relationship('Doctor', backref='availabilities')
+    doctor = db.relationship('Doctor', backref=db.backref('availabilities', cascade="all, delete-orphan", passive_deletes=True))
 
 
 class Appointment(db.Model):
-    __tablename__ = 'appointment'
-    appointment_id = db.Column(db.Integer, primary_key=True)
-    patient_id = db.Column(db.Integer, db.ForeignKey('patient.patient_id'), nullable=False)
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctor.doctor_id'), nullable=False)
+    __tablename__ = 'appointments'
+    id = db.Column(db.Integer, primary_key=True)
+    patient_id = db.Column(db.Integer, db.ForeignKey('patients.id', ondelete="CASCADE"), nullable=False)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors.id', ondelete="CASCADE"), nullable=False)
     appointment_date = db.Column(db.Date, nullable=False)
     start_time = db.Column(db.Time, nullable=False)
     end_time = db.Column(db.Time, nullable=False)
-    is_active = db.Column(db.Boolean, default=True)
+    status = db.Column(db.Boolean, default=True)
 
     patient = db.relationship('Patient', backref='appointments')
     doctor = db.relationship('Doctor', backref='appointments')
@@ -70,12 +70,12 @@ class Appointment(db.Model):
 
 class Treatment(db.Model):
     __tablename__ = 'treatments'
-    treatment_id = db.Column(db.Integer, primary_key=True)
-    appointment_id = db.Column(db.Integer, db.ForeignKey('appointment.appointment_id'), nullable=False)
+    id = db.Column(db.Integer, primary_key=True)
+    appointment_id = db.Column(db.Integer, db.ForeignKey('appointments.id', ondelete="CASCADE"), nullable=False)
     diagnosis = db.Column(db.Text, nullable=False)
     prescription = db.Column(db.Text, nullable=False)
 
-    appointment = db.relationship('Appointment', backref='treatments')
+    appointment = db.relationship('Appointment', backref=db.backref('treatments', cascade="all, delete-orphan", passive_deletes=True))
 
 
 with app.app_context():
@@ -86,7 +86,7 @@ with app.app_context():
     if not admin:
         admin_user = User(
             username='admin',
-            passhash=generate_password_hash('admin'),
+            password_hash=generate_password_hash('admin'),
             name='Administrator',
             role='admin'
         )

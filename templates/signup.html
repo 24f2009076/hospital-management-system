@@ -28,13 +28,39 @@
                 </div>
 
                 <div class="input-section m-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="sex" class="form-label">Gender</label>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="male" name="gender" value="male" > 
+                        <label class="form-check-label" for="male">Male</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="female" name="gender" value="female" > 
+                        <label class="form-check-label" for="female">Female</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="other" name="gender" value="other" > 
+                        <label class="form-check-label" for="other">Other</label>
+                    </div>
+
+                    
+                </div>
+
+                <div class="input-section m-3">
                     <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" id="password" name="password" required>
                 </div>
 
                 <div class="input-section m-3">
-                    <label for="conf_password" class="form-label">Confirm Password</label>
-                    <input type="password" class="form-control" id="conf_password" name="conf_password" required>
+                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
                 </div>
 
                 <div class="input-section m-3">
@@ -43,8 +69,8 @@
                 </div>
                 
                 <div class="input-section m-3">
-                    <label for="phn_no" class="form-label">Phone Number</label>
-                    <input type="tel" class="form-control" id="phn_no" name="phn_no">
+                    <label for="phone_no" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone_no" name="phone_no">
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">SignUp</button>

@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/dash_layout.css') }}">
+{% endblock %}
+
+{% block title %}
+<title>Dashboard - Hospital Management</title>
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard-container d-flex">
+        <nav id="navbar">
+            <div class="profile d-flex flex-column align-items-center justify-content-center">
+                <h2 class="text-center h-80 mb-2">Hello,</h2>
+                <h2 class="text-center h-80 mb-3">@{{ session['name'] }}</h2>
+                <a class="btn btn-danger" href="{{ url_for('logout') }}">Log out</a>
+            </div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item {% if request.endpoint == 'admin_dashboard_profile' %}selected{% endif %}">
+                    <a class="nav-link" href=" {{url_for('admin_dashboard_profile') }}">Profile</a>
+                </li>
+                <li class="nav-item {% if request.endpoint == 'admin_dashboard_doctors' %}selected{% endif %}">
+                    <a class="nav-link" href="{{url_for('admin_dashboard_doctors') }}">Doctors</a>
+                </li>
+                <li class="nav-item {% if request.endpoint == 'admin_dashboard_patients' %}selected{% endif %}">
+                    <a class="nav-link" href="{{url_for('admin_dashboard_patients') }}">Patients</a>
+                </li>
+                <li class="nav-item {% if request.endpoint == 'admin_dashboard_appointments' %}selected{% endif %}">
+                    <a class="nav-link" href="{{url_for('admin_dashboard_appointments') }}">Appointments</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="dashboard-content">
+            {% block dashboard_content %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}
