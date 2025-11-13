@@ -1,0 +1,18 @@
+{% extends 'dashboard/dash_layout.html' %}
+
+{% block dashboard_content %}
+    <h1 class="text-center">Delete Doctor</h1>
+
+    <div class="content">
+        <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" class="form">
+            <div class="mb-3">
+                    <strong >
+                        Are you sure you want to remove profile of {{ patient.name }} ?<br>
+                    </strong> 
+            </div>
+            <a class="btn btn-primary" href="{{ url_for('admin_dashboard_patients') }}">Cancel</a>
+            <button type="submit" class="btn btn-danger mx-3">Delete Patient</button>
+        </form>
+    </div>
+
+{% endblock %}

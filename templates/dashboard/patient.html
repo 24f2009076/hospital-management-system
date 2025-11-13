@@ -1,5 +1,45 @@
-{% extends '/dashboard/dash_layout.html' %}
+{% extends 'dashboard/dash_layout.html' %}
+
 
 {% block dashboard_content %}
-    <h1 class="">Doctor Dashboard</h1>
+    <h1 class="text-center">Patients</h1>
+
+    <form class="input-group" method="GET" action="">
+        <select class="form-select form-select-md" name="param" id="param">
+            <option value="id">ID</option>
+            <option value="name">Name</option>
+            <option value="contact">Contact</option>
+        </select>
+        <input type="text"  name="search" class="form-control" placeholder="Search"/>
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+        <button type="reset" class="btn btn-outline-danger">Clear</button>
+    </form>
+
+    <div class="content">
+        <h4 class="mb-4">Total patients : {{ patients | length }}</h4>
+        <div class="list-group">
+            {% if patients %}
+                {% for patient in patients %}
+                <div href="#" class="list-group-item list-group-item-action\">
+                    <div class="list-item-content" style="max-width: 75%;">
+                        <h5 class="mb-3">{{ patient.name }}</h5>
+                        <p class="mb-1">
+                            <strong>id : {{ patient.id }}</strong> <br>
+                            {% if patient.email %} email : {{ patient.email}} {% endif %} <br>
+                            {% if patient.phone_no %} ph no. : {{ patient.phone_no }} {% endif %}
+                        </p>
+                    </div>
+                    <div class="list-group-actions">
+                        <a href="{{ url_for('delete_patient', patient_id=patient.id) }}" class="btn btn-danger">Delete</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="alert alert-danger" role="alert">
+                No patients found.<br>
+                <strong>Please wait for more patients to sign up</strong>
+            </div>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}

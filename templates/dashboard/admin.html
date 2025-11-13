@@ -1,5 +1,60 @@
 {% extends '/dashboard/dash_layout.html' %}
 
+
 {% block dashboard_content %}
-    <h1 class="">Admin Dashboard</h1>
+    
+<div id="app">
+
+    <div class="card ">
+
+        <div class="card-header">
+            
+            <h2 class="text-center">Edit Profile</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <form class="" method="POST" action="{{ url_for('admin_dashboard_profile') }}">
+
+                <div class="input-section m-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{user.name}}" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password">
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password">
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" {% if user.email %} value="{{user.email}}" {% endif %}>
+                </div>
+                
+                <div class="input-section m-3">
+                    <label for="phone_no" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone_no" name="phone_no" {% if user.email %} value="{{user.phone_no}}" {% endif %}>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Edit Profile</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

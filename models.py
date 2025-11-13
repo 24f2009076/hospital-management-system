@@ -5,6 +5,21 @@ from werkzeug.security import generate_password_hash
 db = SQLAlchemy(app)
 
 
+
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+import sqlite3
+
+@event.listens_for(Engine, "connect")
+def set_sqlite_pragma(dbapi_connection, connection_record):
+    if isinstance(dbapi_connection, sqlite3.Connection):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON;")
+        cursor.close()
+
+
+
+
 class User(db.Model):
     __tablename__ = 'users'
     id = db.Column(db.Integer, primary_key=True)
@@ -14,6 +29,8 @@ class User(db.Model):
     email = db.Column(db.String(150), unique=True, nullable=True)
     phone_no = db.Column(db.String(15), unique=True, nullable=True)
     role = db.Column(db.String(50), nullable=False)  # 'admin'|'doctor'|'patient'
+
+    doctor_profile = db.relationship('Doctor', uselist=False, back_populates='user', cascade='all, delete-orphan', passive_deletes=True, single_parent=True)
 
 
 class Department(db.Model):
@@ -30,7 +47,7 @@ class Doctor(db.Model):
     dept_id = db.Column(db.Integer, db.ForeignKey('departments.id', ondelete="CASCADE"), nullable=False)
     bio = db.Column(db.Text, nullable=True)
 
-    user = db.relationship('User', backref=db.backref('doctor_profile', uselist=False, cascade="all, delete-orphan", passive_deletes=True))
+    user = db.relationship('User', back_populates='doctor_profile')
     department = db.relationship('Department', backref=db.backref('doctors', cascade="all, delete-orphan", passive_deletes=True))
 
 
@@ -64,8 +81,8 @@ class Appointment(db.Model):
     end_time = db.Column(db.Time, nullable=False)
     status = db.Column(db.Boolean, default=True)
 
-    patient = db.relationship('Patient', backref='appointments')
-    doctor = db.relationship('Doctor', backref='appointments')
+    patient = db.relationship('Patient', backref=db.backref('appointments', cascade="all, delete-orphan", passive_deletes=True))
+    doctor = db.relationship('Doctor', backref=db.backref('appointments', cascade="all, delete-orphan", passive_deletes=True))
 
 
 class Treatment(db.Model):
