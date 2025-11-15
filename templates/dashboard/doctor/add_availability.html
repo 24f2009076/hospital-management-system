@@ -1,0 +1,25 @@
+{% extends '/dashboard/doctor/dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h1 class="text-center">Add Availability</h1>
+
+    <div class="content">
+        <form method="POST" action="{{ url_for('add_availability', doctor_id=doctor.id) }}" class="form">
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" id="date" name="date" min="{{ today }}" max="{{ max_date }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="start" class="form-label">Start Time</label>
+                <input type="time" class="form-control" id="start" name="start" min="08:00" max="20:00">
+            </div>
+            <div class="mb-3">
+                <label for="end" class="form-label">End Time</label>
+                <input type="time" class="form-control" id="end" name="end" min="08:00" max="20:00">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Availability</button>
+        </form>
+    </div>
+
+{% endblock %}

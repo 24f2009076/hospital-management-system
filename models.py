@@ -79,7 +79,7 @@ class Appointment(db.Model):
     appointment_date = db.Column(db.Date, nullable=False)
     start_time = db.Column(db.Time, nullable=False)
     end_time = db.Column(db.Time, nullable=False)
-    status = db.Column(db.Boolean, default=True)
+    status = db.Column(db.String(20), nullable=False, default="upcoming")       # upcoming | cancelled | completed
 
     patient = db.relationship('Patient', backref=db.backref('appointments', cascade="all, delete-orphan", passive_deletes=True))
     doctor = db.relationship('Doctor', backref=db.backref('appointments', cascade="all, delete-orphan", passive_deletes=True))
@@ -91,8 +91,9 @@ class Treatment(db.Model):
     appointment_id = db.Column(db.Integer, db.ForeignKey('appointments.id', ondelete="CASCADE"), nullable=False)
     diagnosis = db.Column(db.Text, nullable=False)
     prescription = db.Column(db.Text, nullable=False)
+    treat = db.Column(db.Text, nullable=True)
 
-    appointment = db.relationship('Appointment', backref=db.backref('treatments', cascade="all, delete-orphan", passive_deletes=True))
+    appointment = db.relationship('Appointment', backref=db.backref('treatment', uselist=False, cascade="all, delete-orphan", passive_deletes=True))
 
 
 with app.app_context():

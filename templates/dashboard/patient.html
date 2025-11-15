@@ -22,11 +22,12 @@
                 {% for patient in patients %}
                 <div href="#" class="list-group-item list-group-item-action\">
                     <div class="list-item-content" style="max-width: 75%;">
-                        <h5 class="mb-3">{{ patient.name }}</h5>
+                        <h5 class="mb-3">{{ patient.user.name }}</h5>
                         <p class="mb-1">
                             <strong>id : {{ patient.id }}</strong> <br>
-                            {% if patient.email %} email : {{ patient.email}} {% endif %} <br>
-                            {% if patient.phone_no %} ph no. : {{ patient.phone_no }} {% endif %}
+                            gender : {{ patient.gender | title }}<br>
+                            {% if patient.user.email %} email : {{ patient.user.email}} {% endif %} <br>
+                            {% if patient.user.phone_no %} ph no. : {{ patient.user.phone_no }} {% endif %}
                         </p>
                     </div>
                     <div class="list-group-actions">
