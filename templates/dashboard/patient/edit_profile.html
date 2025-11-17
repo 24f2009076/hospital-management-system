@@ -1,0 +1,78 @@
+{% extends '/dashboard/patient/dashboard.html' %}
+
+{% block dashboard_content %}
+    <div id="app">
+
+    <div class="card">
+
+        <div class="card-header">
+            
+            <h2 class="text-center">Edit Profile</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <form class="" method="POST" action="{{ url_for('patient_dashboard_profile', patient_id=patient.id) }}">
+
+                <div class="input-section m-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" value="{{ patient.user.username }}" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ patient.user.name }}" required>
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="sex" class="form-label">Gender</label><br>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="male" name="gender" value="male" {% if patient.gender == 'male' %} checked {% endif %}> 
+                        <label class="form-check-label" for="male">Male</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="female" name="gender" value="female" {% if patient.gender == 'female' %} checked {% endif %}> 
+                        <label class="form-check-label" for="female">Female</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="other" name="gender" value="other" {% if patient.gender == 'other' %} checked {% endif %}> 
+                        <label class="form-check-label" for="other">Other</label>
+                    </div>
+
+                    
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password">
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password">
+                </div>
+
+                <div class="input-section m-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ patient.user.email }}">
+                </div>
+                
+                <div class="input-section m-3">
+                    <label for="phone_no" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone_no" name="phone_no" value="{{ patient.user.phone_no }}">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Edit Profile</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

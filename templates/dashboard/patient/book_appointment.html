@@ -1,0 +1,45 @@
+{% extends '/dashboard/patient/dashboard.html' %}
+
+{% block dashboard_content %}
+
+    <h1 class="text-center">Book Appointment</h1>
+
+    <div class="container">
+        <form class="form" method="GET" action="">
+            <label for="dept" class="form-label">Department</label>
+                <select class="form-select mb-2" name="dept_search" id="dept" required>
+                        <option value="all" selected>All</option>
+                    {% for dept in depts %}
+                        <option value="{{ dept.id }}"> {{ dept.name }} </option>
+                    {% endfor %}
+                </select>
+            <input type="text" name="doctor_search" id="doctor_search" class="form-control" placeholder="Doctor Name" value="{{ doctor_search | default('') }}"/>
+            <button type="submit" class="btn btn-outline-primary mt-2">Search</button>
+        </form>
+    </div>
+    <div class="content mb-5">
+        <h2>Doctors</h2>
+        
+        <div class="list-group">
+            {% if doctors %}
+                {% for doctor in doctors %}
+                <div href="#" class="list-group-item list-group-item-action\">
+                    <div class="list-item-content" style="max-width: 75%;">
+                        <h5 class="mb-3">{{ doctor.user.name }} <span class="badge text-bg-primary mx-3">{{ doctor.department.name }}</span></h5>
+                        <p class="mb-1">{{ doctor.bio }}</p>
+                    </div>
+                    <div class="list-group-actions">
+                        
+                        <a href="{{ url_for('appoint_doctor', doctor_id=doctor.id, patient_id=patient.id) }}" class="btn btn-success">Show</a>
+                    </div>
+                    
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="alert alert-danger" role="alert">
+                No doctors found...<br>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

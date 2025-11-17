@@ -94,3 +94,7 @@
 .card-body {
     background-color: var(--bg-light);
 }
+
+.muted {
+    color: var(--text-muted)
+}

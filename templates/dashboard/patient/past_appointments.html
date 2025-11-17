@@ -1,0 +1,37 @@
+{% extends '/dashboard/patient/dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h1 class="text-center">Past Appointments</h1>
+
+    <div class="content">
+        <h3 class="mb-4">Past Appointments : {{ completed_appointments | length }} </h3>
+        <div class="list-group mb-4">
+            {% if completed_appointments | length != 0 %}
+                {% for appointment in completed_appointments %}
+                <div class="card">
+                    <h5 class="card-header">{{ appointment.appointment_date.strftime("%d %b, %Y") }}</h5>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ appointment.doctor.user.name }}</h5>
+                        <p class="card-text">
+                            <strong>Patient name: {{ appointment.patient.user.name }} </strong> <br>
+                            Start time : {{ appointment.start_time.strftime("%I:%M %p") }}&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;End time : {{ appointment.end_time.strftime("%I:%M %p") }}
+                        </p>
+
+                        <div class="d-flex">
+                            <a href="{{ url_for('show_appointment', appointment_id=appointment.id) }}" class="btn btn-primary">Show</a>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-danger" role="alert">
+                    No appointments found.<br>
+                    <strong>Successfully completed appointments would be displayed here...</strong>
+                </div>      
+            {% endif %}
+        </div>
+    </div>
+
+{% endblock %}

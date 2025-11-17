@@ -1,0 +1,13 @@
+{% extends '/dashboard/dash_layout.html' %}
+
+{% block nav_options %}
+<li class="nav-item {% if request.endpoint == 'patient_dashboard_appointments' %} selected {% endif %}">
+    <a class="nav-link text-center" href="{{ url_for('patient_dashboard_appointments', patient_id=patient.id) }}">Upcoming Appointments</a>
+</li>
+<li class="nav-item {% if request.endpoint == 'patient_dashboard_past_appointments' %} selected {% endif %}">
+    <a class="nav-link" href="{{ url_for('patient_dashboard_past_appointments', patient_id=patient.id) }}">Past Appointments</a>
+</li>
+<li class="nav-item {% if request.endpoint == 'patient_dashboard_profile' %} selected {% endif %}">
+    <a class="nav-link" href="{{ url_for('patient_dashboard_profile', patient_id=patient.id) }}">Profile</a>
+</li>
+{% endblock %}

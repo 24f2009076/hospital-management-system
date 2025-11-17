@@ -1,0 +1,41 @@
+{% extends '/dashboard/patient/dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h1 class="text-center">Appointment ID : {{ appointment.id }}</h1>
+
+    <div class="content">
+        <div class="list-group">
+            <div class="card">
+                <h5 class="card-header">{{ appointment.appointment_date.strftime("%d %b, %Y") }}</h5>
+                <div class="card-body">
+                    <h5 class="card-title">Doctor Name: <strong>{{ appointment.doctor.user.name }}</strong></h5>
+                    <h5>Patient Name: <strong>{{ appointment.patient.user.name | title}}</strong> </h5>
+                    <p class="card-text">
+                        Start time : {{ appointment.start_time.strftime("%I:%M %p") }} &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; End time : {{ appointment.end_time.strftime("%I:%M %p") }}<br>
+                        Gender: {{appointment.patient.gender}} <br>
+
+                        <form class="form" action="{{ url_for('reschedule_appointment', patient_id=patient.id, appointment_id=appointment.id) }}" method="POST">
+                            <div class="d-flex gap-3 mb-2">
+                                <div class="container">
+                                    <label for="start">Start time: </label>
+                                    <input class="form-control" type="time" id="start" name="start" value="{{available.start_time.strftime('%H:%M')}}" min="{{available.start_time.strftime('%H:%M')}}" max="{{available.end_time.strftime('%H:%M')}}" required>
+                                </div>
+
+                                <div class="container">
+                                    <label for="duration">Select duration: </label>
+                                    <select class="form-select mb-2" name="duration" id="duration" required>
+                                        <option value="15" selected>15 mins</option>
+                                        <option value="30">30 mins</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-success">Reschedule Appointment</button>
+                        </form>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

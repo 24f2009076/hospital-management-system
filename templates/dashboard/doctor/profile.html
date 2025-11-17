@@ -1,0 +1,23 @@
+{% extends '/dashboard/doctor/dashboard.html' %}
+
+{% block dashboard_content %}
+
+    <h1 class="text-center">Dr. {{ doctor.user.name }}</h1>
+
+    <div class="content">
+        <h3 class="mb-4">Username: {{ doctor.user.username }}</h3>
+        <h4 class="mb-4">Specialization: {{ doctor.department.name }}</h4>
+        {% if doctor.user.email %} <h5 class="mb-1 muted">email: {{ doctor.user.email }}</h5> {% endif %}
+        {% if doctor.user.phone_no %} <h5 class="mb-1 muted">phone no.: {{ doctor.user.phone_no }}</h5> {% endif %}
+        <h5 class="mt-4">
+            bio: <br>
+            {% if doctor.bio %}
+                <span class="muted">{{ doctor.bio}}</span>
+            {% else %}
+                No bio available.
+            {% endif %}
+        </h5>        
+    </div>
+
+
+{% endblock %}

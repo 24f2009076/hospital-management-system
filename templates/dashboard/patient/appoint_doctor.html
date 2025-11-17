@@ -1,0 +1,48 @@
+{% extends '/dashboard/patient/dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h1 class="text-center">Available Time</h1>
+
+    <div class="content">
+        <h4 class="mb-2"> Doctor name: <strong>{{ doctor.user.name }}</strong> </h4>
+        <h4 class="mb-2"> Doctor department: <strong>{{ doctor.department.name }}</strong> </h4>
+        <h4 class="mt-4">{{ availability | length }} Available Slot {% if availability | length > 1 %} s {% endif %}</h2>
+
+        {% if availability | length != 0 %}
+                {% for available in availability %}
+                <div class="card mb-3">
+                    <h5 class="card-header">{{ available.available_date.strftime("%d %b, %Y") }}</h5>
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">{{ available.start_time.strftime("%I:%M %p") }} - {{ available.end_time.strftime("%I:%M %p") }}</h5>
+                        <form class="form" action="{{ url_for('appoint_doctor', patient_id=patient.id, doctor_id=doctor.id) }}" method="POST">
+                            <input type="hidden" name="date" value="{{ available.available_date.strftime('%Y-%m-%d') }}" required/>
+                            <div class="d-flex gap-3 mb-2">
+                                <div class="container">
+                                    <label for="start">Start time: </label>
+                                    <input class="form-control" type="time" id="start" name="start" value="{{available.start_time.strftime('%H:%M')}}" min="{{available.start_time.strftime('%H:%M')}}" max="{{available.end_time.strftime('%H:%M')}}" required>
+                                </div>
+
+                                <div class="container">
+                                    <label for="duration">Select duration: </label>
+                                    <select class="form-select mb-2" name="duration" id="duration" required>
+                                        <option value="15" selected>15 mins</option>
+                                        <option value="30">30 mins</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-success">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-danger" role="alert">
+                    No appointments found.<br>
+                    <strong>Please wait for a patient to appoint a date...</strong>
+                </div>      
+            {% endif %}
+    </div>
+
+{% endblock %}
