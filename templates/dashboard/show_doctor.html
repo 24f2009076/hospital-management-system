@@ -4,10 +4,63 @@
 {% block dashboard_content %}
     <h1 class="text-center">{{ doctor.user.name }} </h1>
 
-    <!--
-        TO DO LIST 
-        - Show doctor.bio
-        - Show appointments
-    -->
-    
+    <div class="content">
+        <div class="personal-info mb-3">
+            <h3 class="mb-2">Personal Information</h3>
+            <p class="h4"><strong>username</strong>: {{ doctor.user.username }}</p>
+            <p class="h4"><strong>department</strong>: {{ doctor.department.name }}</p>
+            <p class="h4"><strong>bio</strong>: {{ doctor.bio }}</p>
+        </div>
+        <h3 class="mb-4">Upcoming Appointments : {{ upcoming_appointments | length }} </h3>
+        <div class="list-group">
+            {% if upcoming_appointments | length != 0 %}
+                {% for appointment in upcoming_appointments %}
+                <div class="card">
+                    <h5 class="card-header">{{ appointment.appointment_date }}</h5>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ appointment.doctor.user.name }}</h5>
+                        <p class="card-text">
+                            <strong>Patient name: {{ appointment.patient.name }} </strong> <br>
+                            Start time : {{ appointment.start_time }}&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;End time : {{ appointment.end_time }}
+                        </p>
+                        <div class="d-flex">
+                            <a href="{{ url_for('show_appointment_admin', appointment_id=appointment.id) }}" class="btn btn-primary">Show</a>
+                            <form class="mx-4" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" method="POST">
+                                <button class="btn btn-danger">Cancel Appointment</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-danger" role="alert">
+                    No upcoming appointments.<br>
+                </div>      
+            {% endif %}
+        </div>
+
+        {% if completed_appointments %}
+        <h3 class="mb-4">Completed Appointments : {{ completed_appointments | length }} </h3>
+        <div class="list-group mb-4">
+        {% for appointment in completed_appointments %}
+            <div class="card">
+                <h5 class="card-header">{{ appointment.appointment_date.strftime("%d %b, %Y") }}</h5>
+                <div class="card-body">
+                    <h5 class="card-title">{{ appointment.doctor.user.name }}</h5>
+                    <p class="card-text">
+                        <strong>Patient name: {{ appointment.patient.user.name }} </strong> <br>
+                        Start time : {{ appointment.start_time.strftime("%I:%M %p") }}&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;End time : {{ appointment.end_time.strftime("%I:%M %p") }}
+                    </p>
+
+                    <div class="d-flex">
+                        <a href="{{ url_for('show_appointment_admin', appointment_id=appointment.id) }}" class="btn btn-primary">Show</a>
+                        <button class="btn btn-success mx-4" disabled>Completed</button>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
 {% endblock %}

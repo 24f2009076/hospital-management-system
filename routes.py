@@ -247,7 +247,7 @@ def admin_dashboard_profile():
 @admin_required
 def admin_dashboard_doctors():
 
-    search = request.args.get('search')
+    search = request.args.get('dept_search')
     if search:
         depts = Department.query.filter(Department.name.ilike(f"%{search}%")).all()
         return render_template("/dashboard/doctor.html", depts=depts)
@@ -280,14 +280,14 @@ def admin_dashboard_patients():
 @auth_required
 @admin_required
 def delete_patient(patient_id):
-    patient = User.query.filter_by(id=patient_id, role='patient').first()
+    patient = Patient.query.get(patient_id)
 
     if not patient:
         return redirect(url_for('error', error_message="Patient not found."))
 
     if request.method == 'POST':
         try:
-            db.session.delete(patient)
+            db.session.delete(patient.user)
             db.session.commit()
         except Exception as e:
                 db.session.rollback()
@@ -299,6 +299,18 @@ def delete_patient(patient_id):
 
 
 
+
+@app.route('/admin_dashboard/patients/<int:patient_id>/history')
+@auth_required
+@admin_required
+def show_history_admin(patient_id):
+    patient = Patient.query.get(patient_id)
+    appointments = Appointment.query.filter_by(
+        patient_id=patient_id,
+        status='completed'
+    ).all()
+
+    return render_template('/dashboard/patient_history.html', appointments=appointments, patient=patient)
 
 
 
@@ -422,7 +434,6 @@ def delete_department(dept_id):
 
 
 
-
 @app.route('/department/<int:dept_id>/add')
 @auth_required
 @admin_required
@@ -491,18 +502,30 @@ def add_doctor_post(dept_id):
 
 
 
-
-
 @app.route('/department/doctor/<int:doctor_id>')
 @auth_required
 @admin_required
 def show_doctor(doctor_id):
     doctor = Doctor.query.filter_by(id=doctor_id).first()
+    upcoming_appointments = Appointment.query.filter_by(doctor_id=doctor_id, status='upcoming').all()
+    completed_appointments = Appointment.query.filter_by(doctor_id=doctor_id, status='completed').all()
 
     if not doctor:
         return redirect(url_for('error', error_message="Doctor not found."))
     
-    return render_template("dashboard/show_doctor.html", doctor=doctor)
+    return render_template("dashboard/show_doctor.html", doctor=doctor, upcoming_appointments=upcoming_appointments, completed_appointments=completed_appointments)
+
+
+
+@app.route('/department/doctor/<int:appointment_id>/appointment')
+@auth_required
+@admin_required
+def show_appointment_admin(appointment_id):
+    appointment = Appointment.query.get(appointment_id)
+    doctor = Doctor.query.get(appointment.doctor_id)
+    patient = Patient.query.get(appointment.patient_id)
+
+    return render_template("/dashboard/show_appointment_admin.html", appointment=appointment, doctor=doctor, patient=patient)
 
 
 @app.route('/department/doctor/<int:doctor_id>/add', methods=['GET', 'POST'])
@@ -572,8 +595,6 @@ def delete_doctor(doctor_id):
 
         try:
             db.session.delete(doctor.user)
-
-
             db.session.commit()
         except Exception as e:
             db.session.rollback()
@@ -588,8 +609,11 @@ def delete_doctor(doctor_id):
 @auth_required
 @admin_required
 def admin_dashboard_appointments():
-    appointments = Appointment.query.all()
-    return render_template("/dashboard/appointment.html", appointments=appointments)
+
+    upcoming_appointments = Appointment.query.filter_by(status='upcoming').all()
+    cancelled_appointments = Appointment.query.filter_by(status='cancelled').all()
+    completed_appointments = Appointment.query.filter_by(status='completed').all()
+    return render_template("/dashboard/appointment.html", upcoming_appointments=upcoming_appointments, cancelled_appointments=cancelled_appointments,completed_appointments=completed_appointments)
 
 
 
@@ -657,6 +681,8 @@ def add_treatment(appointment_id):
     except Exception as e:
         db.session.rollback()
         return redirect(url_for('error', error_message="Databse error " + str(e)))
+    
+    return redirect(url_for('doctor_dashboard_appointments', doctor_id=appointment.doctor_id))
 
 
 @app.route('/doctor_dashboard/appointments/<int:appointment_id>/cancel', methods=['POST'])
@@ -685,13 +711,22 @@ def cancel_appointment(appointment_id):
     elif session['role'] == 'patient':
         patient=Patient.query.filter(Patient.user_id==session['user_id']).first()
         return redirect(url_for('patient_dashboard_appointments', patient_id=patient.id))
+    elif session['role'] == 'admin':
+        return redirect(url_for('admin_dashboard_appointments'))
 
 
-@app.route('/doctor_dashboard/appointments/<int:patient_id>/history', methods=['GET', 'POST'])
+@app.route('/doctor_dashboard/appointments/<int:patient_id>/history')
 @auth_required
 @doctor_required
 def show_history(patient_id):
-    pass
+    patient = Patient.query.get(patient_id)
+    doctor = Doctor.query.filter_by(user_id=session['user_id']).first()
+    appointments = Appointment.query.filter_by(
+        patient_id=patient_id,
+        status='completed'
+    ).all()
+
+    return render_template('/dashboard/doctor/patient_history.html', appointments=appointments, patient=patient, doctor=doctor)
 
 
 

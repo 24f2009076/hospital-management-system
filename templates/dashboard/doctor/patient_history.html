@@ -2,12 +2,13 @@
 
 {% block dashboard_content %}
 
-<h1 class="text-center">Patient History of {{ patient.name }} </h1>
+<h1 class="text-center">Patient History of {{ patient.user.name }} </h1>
 
     <div class="content">
         <h3 class="mb-4">Prior Appointments : {{ appointments | length }} </h3>
         <div class="list-group mb-4">
             {% if appointments | length != 0 %}
+                {% for appointment in appointments %}
                 <div class="card">
                     <h5 class="card-header">{{ appointment.appointment_date.strftime("%d %b, %Y") }}</h5>
                     <div class="card-body">
@@ -22,6 +23,7 @@
                         </div>
                     </div>
                 </div>
+                {% endfor %}
             {% else %}
                 <div class="alert alert-danger" role="alert">
                     No history found.

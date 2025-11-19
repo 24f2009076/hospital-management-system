@@ -13,7 +13,7 @@
             </div>
             <div class="mb-3">
                 <label for="user_name" class="form-label">Username</label>
-                <input type="text" class="form-control" id="user_name" name="user_name" value="{{doctor.user.user_name}}" required>
+                <input type="text" class="form-control" id="user_name" name="user_name" value="{{doctor.user.username}}" required>
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
@@ -38,15 +38,15 @@
 
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email">
+                <input type="email" class="form-control" id="email" name="email" value="{{ doctor.user.email }}">
             </div>
             <div class="mb-3">
                 <label for="phn_no" class="form-label">Phone no.</label>
-                <input type="tel" class="form-control" id="phn_no" name="phn_no">
+                <input type="tel" class="form-control" id="phn_no" name="phn_no" value="{{ doctor.user.phone_no }}">
             </div>
             <div class="mb-3">
                 <label for="bio" class="form-label">Bio</label>
-                <textarea class="form-control" id="bio" name="bio" rows="3"></textarea>
+                <textarea class="form-control" id="bio" name="bio" rows="3">{{ doctor.bio }}</textarea>
             </div>
             <button type="submit" class="btn btn-primary">Edit Doctor</button>
         </form>

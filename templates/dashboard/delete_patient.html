@@ -7,7 +7,7 @@
         <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" class="form">
             <div class="mb-3">
                     <strong >
-                        Are you sure you want to remove profile of {{ patient.name }} ?<br>
+                        Are you sure you want to remove profile of {{ patient.user.name }} ?<br>
                     </strong> 
             </div>
             <a class="btn btn-primary" href="{{ url_for('admin_dashboard_patients') }}">Cancel</a>
