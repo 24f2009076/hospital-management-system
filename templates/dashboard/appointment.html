@@ -8,16 +8,16 @@
         <h2 class="mb-4">Upcoming Appointments : {{ upcoming_appointments | length }} </h2>
         <div class="list-group">
             {% if upcoming_appointments | length != 0 %}
-                {% for upcoming_appointment in appointments %}
+                {% for appointment in upcoming_appointments %}
                 <div class="card">
-                    <h5 class="card-header">{{ appointment.appointment_date }}</h5>
+                    <h5 class="card-header">{{ appointment.appointment_date.strftime("%b %m, %Y") }}</h5>
                     <div class="card-body">
                         <h5 class="card-title">{{ appointment.doctor.user.name }}</h5>
                         <p class="card-text">
                             <strong>Patient name: {{ appointment.patient.name }} </strong> <br>
-                            Start time : {{ appointment.start_time }}&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;End time : {{ appointment.end_time }}
+                            Start time : {{ appointment.start_time.strftime("%I:%M %p") }}&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;End time : {{ appointment.end_time.strftime("%I:%M %p") }}
                         </p>
-                        <form class="mx-4" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" method="POST">
+                        <form class="" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" method="POST">
                             <button class="btn btn-danger">Cancel Appointment</button>
                         </form>
                     </div>

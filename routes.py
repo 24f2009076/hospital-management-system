@@ -4,7 +4,7 @@ from models import User, Patient, Doctor, Department, DoctorAvailability, Appoin
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 from datetime import datetime, date, timedelta
-
+import api
 
 
 def auth_required(func):
@@ -800,13 +800,23 @@ def add_availability(doctor_id):
 @doctor_required
 def delete_availability(slot_id):
     availability = DoctorAvailability.query.get(slot_id)
-    doctor = availability.doctor
-
     if not availability:
         return redirect(url_for('error', error_message="Slot not found"))
     
+
+    doctor = availability.doctor
     if request.method == "POST":
         
+        appointments = Appointment.query.filter(
+            Appointment.doctor_id == availability.doctor_id,
+            Appointment.appointment_date == availability.available_date,
+            Appointment.start_time < availability.end_time,
+            Appointment.end_time > availability.start_time
+        ).all()
+
+        for appointment in appointments:
+            db.session.delete(appointment)
+
         db.session.delete(availability)
 
         try:
@@ -816,7 +826,6 @@ def delete_availability(slot_id):
             return redirect(url_for('error', error_message="Database error " + str(e)))
         
     return redirect(url_for('doctor_dashboard_availability', doctor_id=doctor.id))
-
 
 
 
@@ -921,6 +930,15 @@ def patient_dashboard_past_appointments(patient_id):
     
     return render_template('/dashboard/patient/past_appointments.html', patient=patient, completed_appointments=completed_appointments)
 
+
+@app.route('/patient_dashboard/appointments/<int:appointment_id>/show')
+@auth_required
+def show_appointment_patient(appointment_id):
+    appointment = Appointment.query.get(appointment_id)
+    doctor = Doctor.query.get(appointment.doctor_id)
+    patient = Patient.query.get(appointment.patient_id)
+
+    return render_template("/dashboard/patient/show_appointment.html", appointment=appointment, doctor=doctor, patient=patient)
 
 @app.route('/patient_dashboard/<int:patient_id>/appointments/book')
 @auth_required
