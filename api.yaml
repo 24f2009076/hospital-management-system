@@ -1,0 +1,321 @@
+openapi: 3.0.3
+info:
+  title: Hospital Management API
+  version: 1.0.0
+  description: API for managing patients, doctors, and appointments
+
+servers:
+  - url: http://localhost:5000/api
+
+paths:
+
+  /patients:
+    get:
+      summary: Get all patients
+      responses:
+        '200':
+          description: List of patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+
+  /patient/{patient_id}:
+    get:
+      summary: Get patient by ID
+      parameters:
+        - in: path
+          name: patient_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Patient details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '404':
+          description: Patient not found
+
+    put:
+      summary: Update patient
+      parameters:
+        - in: path
+          name: patient_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientUpdate'
+      responses:
+        '200':
+          description: Patient updated
+        '404':
+          description: Patient not found
+
+    delete:
+      summary: Delete patient
+      parameters:
+        - in: path
+          name: patient_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Patient deleted
+        '404':
+          description: Patient not found
+
+  /patient/add:
+    post:
+      summary: Add a new patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientCreate'
+      responses:
+        '201':
+          description: Patient created
+        '400':
+          description: Missing fields
+        '409':
+          description: Username, email, or phone already exists
+
+  /doctors:
+    get:
+      summary: Get all doctors
+      responses:
+        '200':
+          description: List of doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Doctor'
+
+  /doctor/{doctor_id}:
+    get:
+      summary: Get doctor by ID
+      parameters:
+        - in: path
+          name: doctor_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Doctor details
+        '404':
+          description: Doctor not found
+
+    put:
+      summary: Update doctor
+      parameters:
+        - in: path
+          name: doctor_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorUpdate'
+      responses:
+        '200':
+          description: Doctor updated
+        '404':
+          description: Doctor not found
+
+    delete:
+      summary: Delete doctor
+      parameters:
+        - in: path
+          name: doctor_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Doctor deleted
+        '404':
+          description: Doctor not found
+
+  /doctor/add:
+    post:
+      summary: Add a new doctor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorCreate'
+      responses:
+        '201':
+          description: Doctor created
+        '400':
+          description: Missing fields
+        '404':
+          description: Department not found
+        '409':
+          description: Username, email, or phone already exists
+
+  /appointments:
+    get:
+      summary: Get all appointments
+      responses:
+        '200':
+          description: List of appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appointment'
+
+components:
+  schemas:
+
+    Patient:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        username:
+          type: string
+        gender:
+          type: string
+        phone_no:
+          type: string
+        email:
+          type: string
+
+    PatientCreate:
+      type: object
+      required:
+        - username
+        - name
+        - password
+        - gender
+      properties:
+        username:
+          type: string
+        name:
+          type: string
+        password:
+          type: string
+        gender:
+          type: string
+        phone_no:
+          type: string
+        email:
+          type: string
+
+    PatientUpdate:
+      type: object
+      properties:
+        username:
+          type: string
+        name:
+          type: string
+        password:
+          type: string
+        gender:
+          type: string
+        phone_no:
+          type: string
+        email:
+          type: string
+
+    Doctor:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        username:
+          type: string
+        department:
+          type: string
+        phone_no:
+          type: string
+        email:
+          type: string
+        bio:
+          type: string
+
+    DoctorCreate:
+      type: object
+      required:
+        - username
+        - name
+        - password
+        - department
+      properties:
+        username:
+          type: string
+        name:
+          type: string
+        password:
+          type: string
+        department:
+          type: string
+        phone_no:
+          type: string
+        email:
+          type: string
+        bio:
+          type: string
+
+    DoctorUpdate:
+      type: object
+      properties:
+        username:
+          type: string
+        name:
+          type: string
+        password:
+          type: string
+        department:
+          type: string
+        phone_no:
+          type: string
+        email:
+          type: string
+        bio:
+          type: string
+
+    Appointment:
+      type: object
+      properties:
+        id:
+          type: integer
+        doctor_name:
+          type: string
+        patient_name:
+          type: string
+        date:
+          type: string
+        start_time:
+          type: string
+        end_time:
+          type: string
+        status:
+          type: string
+      

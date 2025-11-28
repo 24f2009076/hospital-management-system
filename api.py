@@ -1,9 +1,7 @@
 from app import app
-from flask import url_for, request, session, jsonify
+from flask import request, jsonify
 from models import User, Patient, Doctor, Department, DoctorAvailability, Appointment, Treatment, db
-from werkzeug.security import generate_password_hash, check_password_hash
-from functools import wraps
-from datetime import datetime, date, timedelta
+from werkzeug.security import generate_password_hash
 
 # PATIENT CRUD
 

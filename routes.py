@@ -1,5 +1,6 @@
 from app import app
 from flask import render_template, url_for, redirect, request, session
+from sqlalchemy import or_
 from models import User, Patient, Doctor, Department, DoctorAvailability, Appointment, Treatment, db
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
@@ -265,11 +266,11 @@ def admin_dashboard_patients():
     param = request.args.get('param')
     if search:
         if param == "name":
-            patients = User.query.filter(User.role=='patient', User.name.ilike(f"%{search}%")).all()
+            patients = Patient.query.join(User).filter(User.name.ilike(f"%{search}%")).all()
         elif param == "id":
-            patients = User.query.filter(User.role=='patient', User.id==search).all()
+            patients = Patient.query.filter(Patient.id == int(search)).all()
         elif param == "contact":
-            patients = User.query.filter((User.role=='patient') & ( (User.email.ilike(f"%{search}%")) | (User.phone_no.ilike(f"%{search}%")))).all()
+            patients = Patient.query.join(User).filter(or_(User.email.ilike(f"%{search}%"), User.phone_no.ilike(f"%{search}%"))).all()
         return render_template("/dashboard/patient.html", patients=patients)
 
     patients = Patient.query.all()
