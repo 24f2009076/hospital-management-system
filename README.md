@@ -20,17 +20,24 @@ A lightweight modular Hospital Management System built using Flask and SQLAlchem
 git clone https://github.com/24f2009076/hospital-management-system.git
 cd hospital-management-system
 
-### **2. Create and activate virtual environment**
+### **2.Create a .env file with the following variables**
+FLASK_DEBUG=true
+FLASK_APP=app.py
+SQLALCHEMY_DATABASE_URI=sqlite:///db.sqlite3
+SQLALCHEMY_TRACK_MODIFICATIONS=False
+SECRET_KEY="super-secret-key"
+
+### **3. Create and activate virtual environment**
 
 python -m venv venv
 source venv/bin/activate    # Linux & Mac
 venv/Scripts/activate       # Windows
 
-### **3. Install dependencies**
+### **4. Install dependencies**
 
 pip install -r requirements.txt
 
-### **4. Run the application**
+### **5. Run the application**
 
 flask run
 This app will start at:     http://127.0.0.1:5000
@@ -38,7 +45,7 @@ This app will start at:     http://127.0.0.1:5000
 ---
 
 
-## 👨‍💻 Technologies Used
+## Technologies Used
 
 - Flask  
 - SQLAlchemy  
@@ -49,6 +56,6 @@ This app will start at:     http://127.0.0.1:5000
 
 ---
 
-## 🙌 Author
+## Author
 
 Pratyus Dutta 
