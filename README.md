@@ -30,7 +30,7 @@ SECRET_KEY="super-secret-key"
 ### **3. Create and activate virtual environment**
 
 python -m venv venv
-source venv/bin/activate    # Linux & Mac
+source venv/bin/activate    # Linux & Mac<br>
 venv/Scripts/activate       # Windows
 
 ### **4. Install dependencies**
